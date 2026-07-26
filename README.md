@@ -2,7 +2,9 @@
 
 I bought one, regretted it, and made a 3D version that’s arguably just as useful, so you don’t have to buy one.
 
-![The interactive Codex Micro reconstruction](./public/og.png)
+[![Watch the Codex Micro interaction demo](./public/og.png)](./media/codex-micro-demo.mp4)
+
+**[▶ Watch the 15-second demo with sound](./media/codex-micro-demo.mp4)**
 
 ## The hardware tax, rendered
 
