@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="theme-color" content="#dbe5ec" />
+    <meta
+      name="description"
+      content="A photograph-driven, code-built reconstruction of a $300 control pad. Press the keys, move the controls, light the acrylic, and export the model."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="OpenAI's Codex Micro: Buyer's Remorse, Rendered" />
+    <meta
+      property="og:description"
+      content="Rebuilding a $300 control pad from photographs in Three.js."
+    />
+    <meta property="og:image" content="./og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OpenAI's Codex Micro: Buyer's Remorse, Rendered" />
+    <meta
+      name="twitter:description"
+      content="Rebuilding a $300 control pad from photographs in Three.js."
+    />
+    <meta name="twitter:image" content="./og.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+    />
+    <title>OpenAI's Codex Micro: Buyer's Remorse, Rendered</title>
+    <style>
+      html, body, #app {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        overflow-x: hidden;
+        background: #dbe5ec;
+      }
+      #app { visibility: hidden; }
+      .scene-ready #app { visibility: visible; }
+      .loader {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        color: #171a1c;
+        background: radial-gradient(circle at 66% 36%, #fff, transparent 31%), linear-gradient(145deg, #e7edef, #cbd8de);
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .loader-card { width: min(430px, calc(100vw - 48px)); }
+      .loader-mark {
+        position: relative;
+        width: 52px;
+        height: 52px;
+        margin-bottom: 29px;
+        border: 1px solid rgba(25,30,32,.16);
+        border-radius: 15px;
+        background: rgba(255,255,255,.46);
+      }
+      .loader-mark span, .loader-mark i {
+        position: absolute;
+        top: 15px;
+        width: 11px;
+        height: 11px;
+        border-radius: 4px;
+        background: white;
+      }
+      .loader-mark span { left: 13px; }
+      .loader-mark i { right: 13px; }
+      .loader-kicker {
+        margin: 0 0 10px;
+        color: #657078;
+        font: 9px/1.4 monospace;
+        letter-spacing: .11em;
+      }
+      .loader h2 {
+        margin: 0 0 30px;
+        font-size: clamp(32px, 5vw, 51px);
+        font-weight: 500;
+        line-height: .98;
+        letter-spacing: -.055em;
+      }
+      .loader-track { height: 1px; overflow: hidden; background: rgba(24,28,30,.14); }
+      .loader-track span { display: block; width: 44%; height: 100%; background: #1a1e20; }
+      .loader-note { margin: 11px 0 0; color: #737d82; font-size: 10px; }
+    </style>
+  </head>
+  <body class="lang-en">
+    <div class="loader" id="loader" aria-live="polite" aria-label="Loading interactive model">
+      <div class="loader-card">
+        <div class="loader-mark" aria-hidden="true"><span></span><i></i></div>
+        <p class="loader-kicker">OBJECT STUDY 01</p>
+        <h2>OpenAI's Codex Micro.<br />Buyer's remorse, rendered.</h2>
+        <div class="loader-track"><span></span></div>
+        <p class="loader-note">Assembling acrylic, switches, and unreasonable pricing.</p>
+      </div>
+    </div>
+
+    <main id="app">
+      <section class="stage" aria-label="Interactive 3D reconstruction">
+        <header class="masthead">
+          <div>
+            <span class="eyebrow">OBJECT STUDY 01</span>
+            <h1>OpenAI's Codex Micro: Buyer's Remorse, Rendered</h1>
+          </div>
+          <div class="masthead-tools">
+            <div class="lang-toggle" aria-label="Language">
+              <button data-lang="en" class="active">EN</button>
+              <button data-lang="zh">中文</button>
+            </div>
+            <div class="status"><span></span> PERSONAL BUILD</div>
+          </div>
+        </header>
+
+        <canvas id="scene" aria-label="Interactive three-dimensional Work Louder control pad"></canvas>
+        <div id="render-status" class="render-status" role="status" aria-hidden="true">
+          <p>3D preview temporarily unavailable. The article remains readable below.</p>
+          <p>3D 预览暂时不可用，下面的文章仍然可以正常阅读。</p>
+          <a href="#story">Continue to the article</a>
+        </div>
+
+        <aside class="info">
+          <p class="index">01 / BUYER'S REMORSE, RENDERED</p>
+          <h2>
+            <span class="en-only">I paid the<br />hardware tax.</span>
+            <span class="zh-only">硬件税<br />我替你交了.</span>
+          </h2>
+          <p>
+            <span class="en-only">I spent a few hundred dollars on the original. This one was rebuilt from photographs so you can press it, light it up, and keep your money.</span>
+            <span class="zh-only">我花了几百美元买下原物. 这个版本只靠照片和代码重建, 你可以按它, 点亮它, 然后省下这笔钱.</span>
+          </p>
+          <dl>
+            <div><dt>FORM</dt><dd>CODE</dd></div>
+            <div><dt>SOURCE</dt><dd>PHOTOS</dd></div>
+            <div><dt>COST TO YOU</dt><dd>A LITTLE GPU</dd></div>
+          </dl>
+        </aside>
+
+        <div class="view-controls" aria-label="Camera views">
+          <button data-view="hero" class="active">Hero</button>
+          <button data-view="top">Top</button>
+          <button data-view="side">Side</button>
+          <button data-view="bottom">Bottom</button>
+        </div>
+
+        <div class="actions">
+          <button id="edge-light">Edge: Off</button>
+          <button id="explode">Explode</button>
+          <button id="download">Export .glb</button>
+        </div>
+
+        <p class="hint">DRAG TO ORBIT · MOVE BOTH CONTROLS · PRESS THE KEYS · TRY RECORD</p>
+        <a class="scroll-cue" href="#story">
+          <span class="en-only">THE STORY</span>
+          <span class="zh-only">制作记录</span>
+          <i></i>
+        </a>
+      </section>
+
+      <article class="story" id="story">
+        <header class="story-header">
+          <div class="story-meta">
+            <span>OBJECT STUDY 01</span>
+            <span>2026.07.25</span>
+          </div>
+          <p class="story-kicker">
+            <span class="en-only">A PHOTOGRAPH-DRIVEN RECONSTRUCTION</span>
+            <span class="zh-only">一个从照片开始的程序化重建</span>
+          </p>
+          <h2>OpenAI's Codex Micro:<br />Buyer's Remorse, Rendered</h2>
+          <p class="story-lede">
+            <span class="en-only">A few hundred dollars bought me a very good-looking box of switches. Curiosity made me buy it. Buyer's remorse made me rebuild it.</span>
+            <span class="zh-only">几百美元买来了一盒很好看的开关. 好奇心让我下单, 买家懊悔让我把它重新做了一遍.</span>
+          </p>
+          <div class="story-facts">
+            <div><span>01</span><b>THREE.JS</b><small class="en-only">Runtime geometry</small><small class="zh-only">运行时几何</small></div>
+            <div><span>02</span><b>17 REFERENCES</b><small class="en-only">Photos and details</small><small class="zh-only">照片与细节图</small></div>
+            <div><span>03</span><b>NO SCAN</b><small class="en-only">Built from primitives</small><small class="zh-only">由基础几何构成</small></div>
+          </div>
+        </header>
+
+        <section class="story-section split">
+          <div class="section-number">01</div>
+          <div>
+            <p class="section-label">
+              <span class="en-only">THE EXPENSIVE ORIGINAL</span>
+              <span class="zh-only">那个昂贵的原物</span>
+            </p>
+            <h3>
+              <span class="en-only">The object was already halfway to being a render.</span>
+              <span class="zh-only">这个东西本来就像一张渲染图.</span>
+            </h3>
+          </div>
+          <div class="body-copy">
+            <p class="en-only">The appeal was not utility alone. It was the thick translucent shell, the frosted keycaps, the small circuit traces, the white stepped rotary control, the black leather-like joystick, and the absurdly considered underside. It looked like hardware designed by someone who cared about the parts nobody sees.</p>
+            <p class="zh-only">吸引我的不只是功能. 它有厚实的半透明外壳, 雾面的透明键帽, 很细的电路纹路, 一边高一边低的白色旋钮, 带皮质感的黑色摇杆, 甚至连底部都做得过分认真. 它像是一个连看不见的部分都有人在乎的硬件.</p>
+          </div>
+        </section>
+
+        <section class="story-section split">
+          <div class="section-number">02</div>
+          <div>
+            <p class="section-label">
+              <span class="en-only">RECONSTRUCTION, NOT SCANNING</span>
+              <span class="zh-only">这是重建, 不是扫描</span>
+            </p>
+            <h3>
+              <span class="en-only">Every visible part had to become an explicit decision.</span>
+              <span class="zh-only">照片里的每个零件都要变成一个明确决定.</span>
+            </h3>
+          </div>
+          <div class="body-copy">
+            <p class="en-only">There is no downloaded mesh hiding behind the page. The shell, sloped base, underside disc, acrylic plate, switches, keycaps, screws, controls, printed legends, circuit traces, and lights are procedural Three.js geometry. The model is assembled by code each time the page loads.</p>
+            <p class="zh-only">这个页面背后没有下载来的模型. 外壳, 斜底座, 底部圆盘, 亚克力面板, 轴体, 键帽, 螺丝, 控制件, 印刷文字, 电路纹路和灯光, 都是程序化的 Three.js 几何. 每次页面加载时, 代码都会重新把它组装起来.</p>
+          </div>
+        </section>
+
+        <section class="anatomy" aria-label="Model anatomy">
+          <div class="anatomy-title">
+            <p class="section-label">
+              <span class="en-only">WHAT THE PROGRAM BUILDS</span>
+              <span class="zh-only">这段程序实际建了什么</span>
+            </p>
+            <h3>
+              <span class="en-only">Not a configuration file. A small factory.</span>
+              <span class="zh-only">它不是配置文件. 它是一座小工厂.</span>
+            </h3>
+          </div>
+          <ol>
+            <li><span>01</span><b class="en-only">Shell and wedge</b><b class="zh-only">外壳与斜底座</b><small class="en-only">Rounded profiles, bevels, thickness, slope</small><small class="zh-only">圆角轮廓, 倒角, 厚度与倾斜</small></li>
+            <li><span>02</span><b class="en-only">Control surface</b><b class="zh-only">控制表面</b><small class="en-only">Acrylic, PCB details, legends, fasteners</small><small class="zh-only">亚克力, PCB 细节, 文字与螺丝</small></li>
+            <li><span>03</span><b class="en-only">Interactive parts</b><b class="zh-only">交互零件</b><small class="en-only">Keys, rotary control, joystick, record state</small><small class="zh-only">按键, 旋钮, 摇杆与录音状态</small></li>
+            <li><span>04</span><b class="en-only">Material response</b><b class="zh-only">材质响应</b><small class="en-only">Frost, transmission, metal, leather, light</small><small class="zh-only">雾面, 透光, 金属, 皮质与灯光</small></li>
+          </ol>
+        </section>
+
+        <section class="story-section split">
+          <div class="section-number">03</div>
+          <div>
+            <p class="section-label">
+              <span class="en-only">PRESS IT</span>
+              <span class="zh-only">按下去</span>
+            </p>
+            <h3>
+              <span class="en-only">The interactions are part of the model.</span>
+              <span class="zh-only">交互本身就是模型的一部分.</span>
+            </h3>
+          </div>
+          <div class="body-copy">
+            <p class="en-only">The opaque keys, translucent keys, and record key have slightly different sounds. The keys travel. The joystick moves and returns. The white control rotates. The edge can breathe, react, or glow while recording. These are not animations pasted over a picture. They are transforms and material states attached to a hierarchy of parts.</p>
+            <p class="zh-only">白色按键, 透明按键和录音键有略微不同的声音. 键帽会下沉. 摇杆会移动并回中. 白色旋钮可以旋转. 边缘灯可以呼吸, 响应按键, 也可以在录音时持续发光. 这些不是贴在图片上的动画, 而是绑定在零件层级上的变换与材质状态.</p>
+          </div>
+        </section>
+
+        <section class="story-section split">
+          <div class="section-number">04</div>
+          <div>
+            <p class="section-label">
+              <span class="en-only">WHAT THE PHOTOS COULD NOT SAY</span>
+              <span class="zh-only">照片没有告诉我的部分</span>
+            </p>
+            <h3>
+              <span class="en-only">A reconstruction can be honest without pretending to be exact.</span>
+              <span class="zh-only">重建可以诚实, 不必假装绝对精确.</span>
+            </h3>
+          </div>
+          <div class="body-copy">
+            <p class="en-only">The visible proportions and materials were tuned against multiple views. Hidden wall thickness, internal hardware, and some underside transitions are informed approximations. This is a real-time browser model built to preserve the object's identity and behavior, not a manufacturing CAD file.</p>
+            <p class="zh-only">可见的比例与材质来自多张参考图的反复校对. 看不见的壁厚, 内部结构和一部分底部过渡属于有依据的近似. 这是为了保留物体身份与行为而制作的实时浏览器模型, 不是可直接生产的 CAD 文件.</p>
+          </div>
+        </section>
+
+        <section class="closing">
+          <p class="section-label">
+            <span class="en-only">THE USEFUL RESIDUE</span>
+            <span class="zh-only">最后留下来的东西</span>
+          </p>
+          <h3>
+            <span class="en-only">I still own the original. Now the idea is free to inspect.</span>
+            <span class="zh-only">原物还在我手里. 但这个想法现在可以被任何人拆开看.</span>
+          </h3>
+          <p>
+            <span class="en-only">Go back to the model, press the record key, drag both controls, turn on the breathing light, or export the generated object as a GLB.</span>
+            <span class="zh-only">回到模型, 按下录音键, 移动两个控制件, 打开呼吸灯, 或者把程序生成的物体导出为 GLB.</span>
+          </p>
+          <a href="#app">
+            <span class="en-only">RETURN TO THE BUTTONS</span>
+            <span class="zh-only">回去继续按</span>
+          </a>
+        </section>
+
+        <footer class="story-footer">
+          <span>CODEX MICRO 3D</span>
+          <span>2026</span>
+        </footer>
+      </article>
+    </main>
+
+    <noscript>
+      <div class="noscript">
+        <p>This interactive reconstruction needs JavaScript and WebGL.</p>
+        <p>这个交互重建需要 JavaScript 与 WebGL.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
