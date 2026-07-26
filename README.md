@@ -2,9 +2,11 @@
 
 I bought one, regretted it, and made a 3D version that’s arguably just as useful, so you don’t have to buy one.
 
+**[Open the live interactive demo](https://jizhang.io/articles/i-bought-the-buttons/)**
+
 [![Watch the Codex Micro interaction demo](./public/og.png)](./media/codex-micro-demo.mp4)
 
-**[▶ Watch the 15-second demo with sound](./media/codex-micro-demo.mp4)**
+**[▶ Watch the 16-second demo with sound](./media/codex-micro-demo.mp4)**
 
 ## The hardware tax, rendered
 
