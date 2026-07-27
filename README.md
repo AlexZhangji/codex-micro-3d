@@ -4,9 +4,9 @@ I bought one, regretted it, and made a 3D version that’s arguably just as usef
 
 **[Open the live interactive demo](https://jizhang.io/articles/i-bought-the-buttons/)**
 
-[![Watch the Codex Micro interaction demo](./public/og.png)](./media/codex-micro-demo.mp4)
+![Orbiting, pressing keys, and exploding the assembly](./media/codex-micro-demo.webp)
 
-**[▶ Watch the 16-second demo with sound](./media/codex-micro-demo.mp4)**
+**[▶ Watch the same 16 seconds with sound](./media/codex-micro-demo.mp4)**
 
 ## The hardware tax, rendered
 
@@ -17,6 +17,14 @@ No product CAD. No photogrammetry scan. No generated mesh hidden in the reposito
 The original object was so gloriously unnecessary that the buyer's remorse became the brief. I wanted to see how far a browser model could go using observation, code, and an unreasonable amount of attention to plastic thickness.
 
 Why open source it? Because the joke is better if you can inspect the screws.
+
+## How it was built
+
+The reconstruction was driven by [**img2threejs**](https://github.com/img2threejs/img2threejs), an agent skill that rebuilds the object in a reference image as a code-only, procedural, quality-gated, animation-ready Three.js model. It is worth a look on its own.
+
+You point it at photographs and it runs a staged sculpting pipeline: classify the object, enumerate the details that make it recognizable, emit TypeScript pass by pass, render each pass, and compare the render against the reference before it is allowed to continue. Nothing is scanned or generated as a mesh. The silhouette, the acrylic thickness, the keycap fillets, and the underside traces all exist as code that a human can read and change.
+
+Everything in this repository is that output, plus hand tuning on lighting, audio, and interaction.
 
 ## Things to try
 
