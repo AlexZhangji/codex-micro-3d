@@ -4,6 +4,8 @@ I bought one, regretted it, and made a 3D version that’s arguably just as usef
 
 **[Open the live interactive demo](https://jizhang.io/articles/i-bought-the-buttons/)**
 
+![The Codex Micro reconstruction in the browser](./media/hero.png)
+
 ![Orbiting, pressing keys, and exploding the assembly](./media/codex-micro-demo.webp)
 
 **[▶ Watch the same 16 seconds with sound](./media/codex-micro-demo.mp4)**
